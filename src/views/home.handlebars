@@ -1,0 +1,25 @@
+<main class="container">
+  <h1>Lista de productos</h1>
+  <p class="subtitle">Vista normal con Handlebars</p>
+
+  <section class="products-section">
+    <ul class="products-list">
+      {{#if products.length}}
+        {{#each products}}
+          <li class="product-card">
+            <h2>{{this.title}}</h2>
+            <p><strong>Descripción:</strong> {{this.description}}</p>
+            <p><strong>Código:</strong> {{this.code}}</p>
+            <p><strong>Precio:</strong> ${{this.price}}</p>
+            <p><strong>Stock:</strong> {{this.stock}}</p>
+            <p><strong>Categoría:</strong> {{this.category}}</p>
+          </li>
+        {{/each}}
+      {{else}}
+        <li class="empty-state">No hay productos cargados todavía.</li>
+      {{/if}}
+    </ul>
+  </section>
+
+  <a class="link-button" href="/realtimeproducts">Ir a vista en tiempo real</a>
+</main>

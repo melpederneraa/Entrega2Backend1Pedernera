@@ -1,0 +1,50 @@
+<main class="container">
+  <h1>Productos en tiempo real</h1>
+  <p class="subtitle">Alta y baja de productos usando WebSockets</p>
+
+  <section class="forms-grid">
+    <form id="add-product-form" class="form-card">
+      <h2>Agregar producto</h2>
+      <input type="text" name="title" placeholder="Título" required />
+      <input type="text" name="description" placeholder="Descripción" required />
+      <input type="text" name="code" placeholder="Código" required />
+      <input type="number" name="price" placeholder="Precio" required />
+      <input type="number" name="stock" placeholder="Stock" required />
+      <input type="text" name="category" placeholder="Categoría" required />
+      <button type="submit">Agregar</button>
+    </form>
+
+    <form id="delete-product-form" class="form-card">
+      <h2>Eliminar producto</h2>
+      <input type="text" name="id" placeholder="ID del producto" required />
+      <button type="submit" class="danger">Eliminar</button>
+    </form>
+  </section>
+
+  <p id="message" class="message"></p>
+
+  <section>
+    <ul id="products-list" class="products-list">
+      {{#if products.length}}
+        {{#each products}}
+          <li class="product-card">
+            <h2>{{this.title}}</h2>
+            <p><strong>ID:</strong> {{this.id}}</p>
+            <p><strong>Descripción:</strong> {{this.description}}</p>
+            <p><strong>Código:</strong> {{this.code}}</p>
+            <p><strong>Precio:</strong> ${{this.price}}</p>
+            <p><strong>Stock:</strong> {{this.stock}}</p>
+            <p><strong>Categoría:</strong> {{this.category}}</p>
+          </li>
+        {{/each}}
+      {{else}}
+        <li class="empty-state">No hay productos cargados todavía.</li>
+      {{/if}}
+    </ul>
+  </section>
+
+  <a class="link-button" href="/home">Volver a home</a>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realtime.js"></script>
